@@ -1,6 +1,7 @@
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Play, Heart, Lock } from "lucide-react";
+import { useLocation } from "wouter";
 
 interface TrackCardProps {
   id: string;
@@ -27,10 +28,19 @@ export default function TrackCard({
   onPlay,
   onLike,
 }: TrackCardProps) {
+  const [, setLocation] = useLocation();
+
+  const handleCardClick = () => {
+    if (!isLocked) {
+      setLocation(`/player/${id}`);
+    }
+  };
+
   return (
     <Card 
       className="overflow-hidden hover-elevate active-elevate-2 cursor-pointer border-white/5"
       data-testid={`card-track-${id}`}
+      onClick={handleCardClick}
     >
       <div className="relative">
         <div className="aspect-square bg-gradient-to-br from-neon-purple/20 to-neon-blue/20 flex items-center justify-center overflow-hidden">

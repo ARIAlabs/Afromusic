@@ -1,6 +1,7 @@
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Play, TrendingUp, TrendingDown, Minus } from "lucide-react";
+import { useLocation } from "wouter";
 
 interface ChartEntryProps {
   rank: number;
@@ -21,6 +22,7 @@ export default function ChartEntry({
   coverImage,
   onPlay,
 }: ChartEntryProps) {
+  const [, setLocation] = useLocation();
   const getTrendIcon = () => {
     if (!previousRank) return <Minus className="w-3 h-3 text-muted-foreground" />;
     if (previousRank > rank) return <TrendingUp className="w-3 h-3 text-neon-green" />;
@@ -39,6 +41,7 @@ export default function ChartEntry({
     <div 
       className="flex items-center gap-4 p-3 rounded-lg hover-elevate active-elevate-2 cursor-pointer"
       data-testid={`chart-entry-${rank}`}
+      onClick={() => setLocation(`/player/chart-${rank}`)}
     >
       <div className="flex items-center gap-3 min-w-[50px]">
         <span className={`text-2xl font-bold ${getRankColor()}`}>

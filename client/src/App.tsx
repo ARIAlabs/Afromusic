@@ -12,6 +12,7 @@ import Charts from "@/pages/Charts";
 import Profile from "@/pages/Profile";
 import Onboarding from "@/pages/Onboarding";
 import Collaborate from "@/pages/Collaborate";
+import Player from "@/pages/Player";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -19,6 +20,7 @@ function Router() {
     <>
       <Switch>
         <Route path="/onboarding" component={Onboarding} />
+        <Route path="/player/:id" component={Player} />
         <Route path="/" component={Home} />
         <Route path="/discover" component={Discover} />
         <Route path="/upload" component={Upload} />
@@ -30,6 +32,9 @@ function Router() {
       
       <Switch>
         <Route path="/onboarding">
+          {() => null}
+        </Route>
+        <Route path="/player/:id">
           {() => null}
         </Route>
         <Route path="*">
