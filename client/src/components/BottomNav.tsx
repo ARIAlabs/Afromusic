@@ -1,4 +1,4 @@
-import { Home, Compass, Upload, TrendingUp, User } from "lucide-react";
+import { Home, Compass, Upload, Users, User } from "lucide-react";
 import { useLocation } from "wouter";
 
 export default function BottomNav() {
@@ -8,7 +8,7 @@ export default function BottomNav() {
     { icon: Home, label: "Home", path: "/" },
     { icon: Compass, label: "Discover", path: "/discover" },
     { icon: Upload, label: "Upload", path: "/upload" },
-    { icon: TrendingUp, label: "Charts", path: "/charts" },
+    { icon: Users, label: "Collab", path: "/collaborate" },
     { icon: User, label: "Profile", path: "/profile" },
   ];
 
