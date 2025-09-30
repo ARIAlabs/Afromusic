@@ -33,12 +33,12 @@ export default function TrackCard({
       data-testid={`card-track-${id}`}
     >
       <div className="relative">
-        <div className="aspect-square bg-gradient-to-br from-neon-purple/20 to-neon-blue/20 flex items-center justify-center">
-          {coverImage ? (
-            <img src={coverImage} alt={title} className="w-full h-full object-cover" />
-          ) : (
-            <div className="text-6xl">🎵</div>
-          )}
+        <div className="aspect-square bg-gradient-to-br from-neon-purple/20 to-neon-blue/20 flex items-center justify-center overflow-hidden">
+          <img 
+            src={coverImage || `https://picsum.photos/seed/${id}-cover/400/400`} 
+            alt={title} 
+            className="w-full h-full object-cover" 
+          />
         </div>
         
         {isLocked && (

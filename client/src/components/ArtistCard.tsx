@@ -38,16 +38,18 @@ export default function ArtistCard({
 
   return (
     <Card className="overflow-hidden hover-elevate border-white/5" data-testid={`card-artist-${id}`}>
-      <div className="relative h-24 bg-gradient-to-r from-neon-purple/30 via-neon-pink/30 to-neon-blue/30">
-        {bannerImage && (
-          <img src={bannerImage} alt="" className="w-full h-full object-cover" />
-        )}
+      <div className="relative h-24 bg-gradient-to-r from-neon-purple/30 via-neon-pink/30 to-neon-blue/30 overflow-hidden">
+        <img 
+          src={bannerImage || `https://picsum.photos/seed/${id}-banner/800/200`} 
+          alt="" 
+          className="w-full h-full object-cover" 
+        />
         <div className="absolute inset-0 bg-gradient-to-t from-card to-transparent" />
       </div>
       
       <div className="px-4 pb-4 -mt-10 relative">
         <Avatar className="w-20 h-20 border-4 border-card ring-2 ring-neon-blue/50">
-          <AvatarImage src={profileImage} alt={name} />
+          <AvatarImage src={profileImage || `https://picsum.photos/seed/${id}-profile/200/200`} alt={name} />
           <AvatarFallback className="bg-neon-purple/20 text-lg font-semibold">
             {name.charAt(0)}
           </AvatarFallback>

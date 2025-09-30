@@ -31,7 +31,7 @@ export default function ProducerCard({
     <Card className="p-4 space-y-4 hover-elevate border-white/5" data-testid={`card-producer-${id}`}>
       <div className="flex items-start gap-3">
         <Avatar className="w-14 h-14 ring-2 ring-neon-purple/40">
-          <AvatarImage src={profileImage} alt={name} />
+          <AvatarImage src={profileImage || `https://picsum.photos/seed/${id}-producer/200/200`} alt={name} />
           <AvatarFallback className="bg-neon-purple/20 font-semibold">
             {name.charAt(0)}
           </AvatarFallback>

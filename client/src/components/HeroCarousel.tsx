@@ -33,6 +33,12 @@ const slides: HeroSlide[] = [
   },
 ];
 
+const heroImages = [
+  "https://picsum.photos/seed/hero1/800/400",
+  "https://picsum.photos/seed/hero2/800/400",
+  "https://picsum.photos/seed/hero3/800/400",
+];
+
 export default function HeroCarousel() {
   const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true }, [
     Autoplay({ delay: 4000, stopOnInteraction: false }),
@@ -72,12 +78,17 @@ export default function HeroCarousel() {
     <div className="relative" data-testid="hero-carousel">
       <div className="overflow-hidden rounded-2xl" ref={emblaRef}>
         <div className="flex">
-          {slides.map((slide) => (
+          {slides.map((slide, index) => (
             <div key={slide.id} className="flex-[0_0_100%] min-w-0">
               <div
                 className={`relative h-48 bg-gradient-to-r ${slide.gradient} rounded-2xl overflow-hidden`}
               >
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent" />
+                <img 
+                  src={heroImages[index]} 
+                  alt={slide.title}
+                  className="absolute inset-0 w-full h-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent" />
                 
                 <div className="relative h-full flex flex-col justify-end p-6 space-y-3">
                   <h2 className="text-3xl font-bold text-white drop-shadow-lg">

@@ -16,7 +16,12 @@ export default function Profile() {
   return (
     <div className="min-h-screen bg-background pb-24">
       <div className="mx-auto max-w-md">
-        <div className="relative h-32 bg-gradient-to-r from-neon-purple/30 via-neon-pink/30 to-neon-blue/30">
+        <div className="relative h-32 bg-gradient-to-r from-neon-purple/30 via-neon-pink/30 to-neon-blue/30 overflow-hidden">
+          <img 
+            src="https://picsum.photos/seed/profile-banner/800/300"
+            alt="Profile banner"
+            className="w-full h-full object-cover"
+          />
           <div className="absolute inset-0 bg-gradient-to-t from-background to-transparent" />
           <Button
             size="icon"
@@ -31,7 +36,7 @@ export default function Profile() {
         <div className="px-4 -mt-16 relative space-y-6">
           <div className="flex items-end gap-4">
             <Avatar className="w-24 h-24 border-4 border-background ring-2 ring-neon-blue/50">
-              <AvatarImage src="" alt="Profile" />
+              <AvatarImage src="https://picsum.photos/seed/profile-avatar/200/200" alt="Profile" />
               <AvatarFallback className="bg-neon-purple/20 text-2xl font-bold">
                 DJ
               </AvatarFallback>

@@ -48,7 +48,7 @@ export default function ChartEntry({
       </div>
       
       <Avatar className="w-12 h-12 rounded-md">
-        <AvatarImage src={coverImage} alt={title} />
+        <AvatarImage src={coverImage || `https://picsum.photos/seed/chart-${rank}/200/200`} alt={title} />
         <AvatarFallback className="bg-neon-blue/20 rounded-md">🎵</AvatarFallback>
       </Avatar>
       
