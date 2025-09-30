@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import TrackCard from "@/components/TrackCard";
 import ArtistCard from "@/components/ArtistCard";
 import GenreTag from "@/components/GenreTag";
+import HeroCarousel from "@/components/HeroCarousel";
 
 export default function Home() {
   const featuredTracks = [
@@ -35,6 +36,7 @@ export default function Home() {
         </header>
 
         <main className="p-4 space-y-8">
+          <HeroCarousel />
           <section>
             <div className="flex items-center gap-2 mb-4">
               <Sparkles className="w-5 h-5 text-neon-pink" />
