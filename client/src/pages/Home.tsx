@@ -1,14 +1,87 @@
-import { Bell, Sparkles } from "lucide-react";
+import { Bell, Sparkles, Radio, TrendingUp, MapPin, DollarSign, Share2, Play, Pause, Video, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Card, CardContent } from "@/components/ui/card";
+import { Switch } from "@/components/ui/switch";
+import { Label } from "@/components/ui/label";
+import { useToast } from "@/hooks/use-toast";
 import TrackCard from "@/components/TrackCard";
 import ArtistCard from "@/components/ArtistCard";
 import GenreTag from "@/components/GenreTag";
 import HeroCarousel from "@/components/HeroCarousel";
+import ChartEntry from "@/components/ChartEntry";
+import { useState, useEffect, useRef } from "react";
 
 export default function Home() {
+  const [radioAutoplay, setRadioAutoplay] = useState(() => {
+    const saved = localStorage.getItem('afromusic-radio-autoplay');
+    return saved === 'true';
+  });
+  const [isRadioPlaying, setIsRadioPlaying] = useState(false);
+  const { toast } = useToast();
+  const audioRef = useRef<HTMLAudioElement>(null);
+
+  // Simulated radio stream URL (using a placeholder audio file)
+  const radioStreamUrl = "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3";
+
+  useEffect(() => {
+    localStorage.setItem('afromusic-radio-autoplay', radioAutoplay.toString());
+  }, [radioAutoplay]);
+
+  // Auto-start playback if autoplay is enabled on mount
+  useEffect(() => {
+    if (radioAutoplay && !isRadioPlaying) {
+      setTimeout(() => setIsRadioPlaying(true), 1000);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (audioRef.current) {
+      if (isRadioPlaying) {
+        audioRef.current.play().catch(err => {
+          console.log('Playback prevented:', err);
+          setIsRadioPlaying(false);
+          toast({
+            title: "Playback Blocked",
+            description: "Please interact with the page first to enable audio playback",
+            variant: "destructive",
+          });
+        });
+      } else {
+        audioRef.current.pause();
+      }
+    }
+  }, [isRadioPlaying]);
+
   const featuredTracks = [
-    { id: "1", title: "Rhythm of Africa", artist: "Kojo Waters", genre: "Afrobeat", plays: 24500, likes: 2100 },
-    { id: "2", title: "Desert Dreams", artist: "Sahara Sounds", genre: "Afro-fusion", plays: 18200, likes: 1450 },
+    { id: "1", title: "Rhythm of Africa", artistName: "Kojo Waters", genre: "Afrobeat", plays: 24500, likes: 2100 },
+    { id: "2", title: "Desert Dreams", artistName: "Sahara Sounds", genre: "Afro-fusion", plays: 18200, likes: 1450 },
+    { id: "3", title: "Ocean Waves", artistName: "Coastal Rhythm", genre: "Afro-house", plays: 21300, likes: 1780 },
+    { id: "4", title: "Midnight Groove", artistName: "Luna Beats", genre: "Afrobeat", plays: 19500, likes: 1620 },
+  ];
+
+  const aiForYou = [
+    { id: "ai-1", title: "Sunset Dreams", artistName: "Wave Makers", genre: "Afro-pop", plays: 28900, likes: 2100 },
+    { id: "ai-2", title: "City Lights", artistName: "Urban Flow", genre: "Afro-fusion", plays: 42100, likes: 3400 },
+  ];
+
+  const trendingNearYou = [
+    { id: "near-1", title: "Lagos Vibes", artistName: "City Sounds", genre: "Afrobeat", plays: 35200, likes: 2800 },
+    { id: "near-2", title: "Accra Nights", artistName: "Ghana Gold", genre: "Highlife", plays: 29100, likes: 2300 },
+  ];
+
+  const topCharts = [
+    { rank: 1, previousRank: 2, title: "Fire & Ice", artistName: "Blaze Dynasty", plays: 892000 },
+    { rank: 2, previousRank: 1, title: "Summer Love", artistName: "Tropical Minds", plays: 845000 },
+    { rank: 3, previousRank: 5, title: "Golden Hour", artistName: "Sunset Collective", plays: 721000 },
+    { rank: 4, previousRank: 3, title: "Ocean Deep", artistName: "Wave Theory", plays: 689000 },
+    { rank: 5, previousRank: 4, title: "Midnight City", artistName: "Urban Legends", plays: 654000 },
+  ];
+
+  const musicVideos = [
+    { id: "v1", title: "Rhythm of the Night", artist: "Kojo Waters", views: "245K", thumbnail: "https://picsum.photos/seed/video1/600/400" },
+    { id: "v2", title: "Desert Mirage", artist: "Sahara Sounds", views: "182K", thumbnail: "https://picsum.photos/seed/video2/600/400" },
+    { id: "v3", title: "Ocean Dreams", artist: "Coastal Rhythm", views: "156K", thumbnail: "https://picsum.photos/seed/video3/600/400" },
   ];
 
   const trendingArtists = [
@@ -18,8 +91,56 @@ export default function Home() {
 
   const genres = ["Afrobeat", "Afro-pop", "Highlife", "Afro-fusion", "Afro-house"];
 
+  const handleTip = (trackId: string, trackTitle: string) => {
+    toast({
+      title: "Tip Jar Opened",
+      description: `Send a tip to support "${trackTitle}"`,
+    });
+  };
+
+  const handleShare = (trackId: string, trackTitle: string) => {
+    toast({
+      title: "Share Options",
+      description: `Share "${trackTitle}" on social media`,
+    });
+  };
+
+  const handleSubmitToRadio = (trackId: string, trackTitle: string) => {
+    toast({
+      title: "Submitted to Radio",
+      description: `"${trackTitle}" has been submitted to Afromusic Radio for airplay consideration`,
+    });
+  };
+
+  const handlePlayRadio = () => {
+    const newState = !isRadioPlaying;
+    setIsRadioPlaying(newState);
+    toast({
+      title: newState ? "Radio Playing" : "Radio Stopped",
+      description: newState
+        ? "Now playing: Afromusic Radio - 24/7 Afrobeat hits"
+        : "Afromusic Radio has been paused",
+    });
+  };
+
+  const handleAutoplayChange = (checked: boolean) => {
+    setRadioAutoplay(checked);
+    toast({
+      title: checked ? "Autoplay Enabled" : "Autoplay Disabled",
+      description: checked 
+        ? "Radio will continue playing automatically" 
+        : "Radio autoplay has been turned off",
+    });
+    if (checked && !isRadioPlaying) {
+      setTimeout(() => setIsRadioPlaying(true), 500);
+    } else if (!checked && isRadioPlaying) {
+      setIsRadioPlaying(false);
+    }
+  };
+
   return (
     <div className="min-h-screen bg-background pb-24">
+      <audio ref={audioRef} src={radioStreamUrl} loop />
       <div className="mx-auto max-w-md">
         <header className="sticky top-0 z-10 backdrop-blur-xl bg-background/80 border-b border-white/5">
           <div className="flex items-center justify-between p-4">
@@ -37,6 +158,214 @@ export default function Home() {
 
         <main className="p-4 space-y-8">
           <HeroCarousel />
+
+          <Card className="border-neon-pink/20 bg-neon-pink/5">
+            <CardContent className="p-4">
+              <div className="flex items-center justify-between mb-3">
+                <div className="flex items-center gap-2">
+                  <Radio className="w-5 h-5 text-neon-pink" />
+                  <div>
+                    <h3 className="font-semibold">Afromusic Radio</h3>
+                    <p className="text-xs text-muted-foreground">24/7 curated Afrobeat hits</p>
+                  </div>
+                </div>
+                <Badge className="bg-neon-pink/20 border-neon-pink/40 text-neon-pink">
+                  LIVE
+                </Badge>
+              </div>
+              <div className="flex items-center justify-between gap-3">
+                <div className="flex items-center gap-2 flex-1">
+                  <Label htmlFor="radio-autoplay" className="text-sm cursor-pointer">
+                    Autoplay
+                  </Label>
+                  <Switch
+                    id="radio-autoplay"
+                    checked={radioAutoplay}
+                    onCheckedChange={handleAutoplayChange}
+                    data-testid="switch-radio-autoplay"
+                  />
+                </div>
+                <Button
+                  className="bg-neon-pink text-white"
+                  onClick={handlePlayRadio}
+                  data-testid="button-play-radio"
+                >
+                  {isRadioPlaying ? (
+                    <>
+                      <Pause className="w-4 h-4 mr-2 fill-white" />
+                      Pause
+                    </>
+                  ) : (
+                    <>
+                      <Play className="w-4 h-4 mr-2 fill-white" />
+                      Play Radio
+                    </>
+                  )}
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
+
+          <section>
+            <div className="flex items-center justify-between mb-4">
+              <div className="flex items-center gap-2">
+                <Video className="w-5 h-5 text-neon-purple" />
+                <h2 className="text-xl font-semibold">Music Videos</h2>
+              </div>
+              <Button variant="ghost" size="sm" data-testid="button-view-all-videos">
+                View All
+                <ChevronRight className="w-4 h-4 ml-1" />
+              </Button>
+            </div>
+            <div className="space-y-3">
+              {musicVideos.map((video) => (
+                <Card key={video.id} className="border-white/5 overflow-hidden hover-elevate cursor-pointer" data-testid={`card-video-${video.id}`}>
+                  <div className="flex gap-3">
+                    <div className="relative w-32 h-24 flex-shrink-0 bg-gradient-to-br from-neon-purple/20 to-neon-blue/20">
+                      <img
+                        src={video.thumbnail}
+                        alt={video.title}
+                        className="w-full h-full object-cover"
+                      />
+                      <div className="absolute inset-0 flex items-center justify-center bg-black/30">
+                        <div className="w-10 h-10 rounded-full bg-neon-blue/90 flex items-center justify-center">
+                          <Play className="w-5 h-5 text-black fill-black ml-0.5" />
+                        </div>
+                      </div>
+                      <Badge className="absolute top-1 right-1 bg-neon-purple/90 border-0 text-xs">
+                        <Sparkles className="w-2.5 h-2.5 mr-1" />
+                        AI
+                      </Badge>
+                    </div>
+                    <div className="flex-1 min-w-0 py-2 pr-2">
+                      <h3 className="font-semibold text-sm truncate">{video.title}</h3>
+                      <p className="text-xs text-muted-foreground truncate">{video.artist}</p>
+                      <p className="text-xs text-muted-foreground mt-1">{video.views} views</p>
+                    </div>
+                  </div>
+                </Card>
+              ))}
+            </div>
+          </section>
+
+          <section>
+            <div className="flex items-center justify-between mb-4">
+              <div className="flex items-center gap-2">
+                <Sparkles className="w-5 h-5 text-neon-purple" />
+                <h2 className="text-xl font-semibold">For You</h2>
+              </div>
+              <Badge variant="outline" className="border-neon-purple/30 text-neon-purple text-xs">
+                AI Powered
+              </Badge>
+            </div>
+            <div className="grid grid-cols-2 gap-4">
+              {aiForYou.map((track) => (
+                <div key={track.id} className="space-y-2">
+                  <TrackCard {...track} />
+                  <div className="grid grid-cols-3 gap-1">
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      className="border-neon-green/30 text-neon-green text-xs h-7"
+                      onClick={() => handleTip(track.id, track.title)}
+                      data-testid={`button-tip-${track.id}`}
+                    >
+                      <DollarSign className="w-3 h-3 mr-1" />
+                      Tip
+                    </Button>
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      className="border-neon-blue/30 text-neon-blue text-xs h-7"
+                      onClick={() => handleShare(track.id, track.title)}
+                      data-testid={`button-share-${track.id}`}
+                    >
+                      <Share2 className="w-3 h-3" />
+                    </Button>
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      className="border-neon-pink/30 text-neon-pink text-xs h-7"
+                      onClick={() => handleSubmitToRadio(track.id, track.title)}
+                      data-testid={`button-radio-${track.id}`}
+                    >
+                      <Radio className="w-3 h-3" />
+                    </Button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section>
+            <div className="flex items-center justify-between mb-4">
+              <div className="flex items-center gap-2">
+                <MapPin className="w-5 h-5 text-neon-blue" />
+                <h2 className="text-xl font-semibold">Trending Near You</h2>
+              </div>
+              <Badge variant="outline" className="border-neon-blue/30 text-neon-blue text-xs">
+                Lagos, Nigeria
+              </Badge>
+            </div>
+            <div className="grid grid-cols-2 gap-4">
+              {trendingNearYou.map((track) => (
+                <div key={track.id} className="space-y-2">
+                  <TrackCard {...track} />
+                  <div className="grid grid-cols-3 gap-1">
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      className="border-neon-green/30 text-neon-green text-xs h-7"
+                      onClick={() => handleTip(track.id, track.title)}
+                      data-testid={`button-tip-${track.id}`}
+                    >
+                      <DollarSign className="w-3 h-3 mr-1" />
+                      Tip
+                    </Button>
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      className="border-neon-blue/30 text-neon-blue text-xs h-7"
+                      onClick={() => handleShare(track.id, track.title)}
+                      data-testid={`button-share-${track.id}`}
+                    >
+                      <Share2 className="w-3 h-3" />
+                    </Button>
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      className="border-neon-pink/30 text-neon-pink text-xs h-7"
+                      onClick={() => handleSubmitToRadio(track.id, track.title)}
+                      data-testid={`button-radio-${track.id}`}
+                    >
+                      <Radio className="w-3 h-3" />
+                    </Button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section>
+            <div className="flex items-center justify-between mb-4">
+              <div className="flex items-center gap-2">
+                <TrendingUp className="w-5 h-5 text-neon-green" />
+                <h2 className="text-xl font-semibold">Top Charts</h2>
+              </div>
+              <Button variant="ghost" size="sm" data-testid="button-view-all-charts">
+                View All
+                <ChevronRight className="w-4 h-4 ml-1" />
+              </Button>
+            </div>
+            <Card className="border-white/5">
+              <CardContent className="p-3 space-y-1">
+                {topCharts.map((entry) => (
+                  <ChartEntry key={entry.rank} {...entry} />
+                ))}
+              </CardContent>
+            </Card>
+          </section>
+
           <section>
             <div className="flex items-center gap-2 mb-4">
               <Sparkles className="w-5 h-5 text-neon-pink" />
@@ -53,15 +382,39 @@ export default function Home() {
             <h2 className="text-xl font-semibold mb-4">Trending Now</h2>
             <div className="grid grid-cols-2 gap-4">
               {featuredTracks.map((track) => (
-                <TrackCard
-                  key={track.id}
-                  id={track.id}
-                  title={track.title}
-                  artistName={track.artist}
-                  genre={track.genre}
-                  plays={track.plays}
-                  likes={track.likes}
-                />
+                <div key={track.id} className="space-y-2">
+                  <TrackCard {...track} />
+                  <div className="grid grid-cols-3 gap-1">
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      className="border-neon-green/30 text-neon-green text-xs h-7"
+                      onClick={() => handleTip(track.id, track.title)}
+                      data-testid={`button-tip-${track.id}`}
+                    >
+                      <DollarSign className="w-3 h-3 mr-1" />
+                      Tip
+                    </Button>
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      className="border-neon-blue/30 text-neon-blue text-xs h-7"
+                      onClick={() => handleShare(track.id, track.title)}
+                      data-testid={`button-share-${track.id}`}
+                    >
+                      <Share2 className="w-3 h-3" />
+                    </Button>
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      className="border-neon-pink/30 text-neon-pink text-xs h-7"
+                      onClick={() => handleSubmitToRadio(track.id, track.title)}
+                      data-testid={`button-radio-${track.id}`}
+                    >
+                      <Radio className="w-3 h-3" />
+                    </Button>
+                  </div>
+                </div>
               ))}
             </div>
           </section>
