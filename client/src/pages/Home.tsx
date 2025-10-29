@@ -11,6 +11,7 @@ import GenreTag from "@/components/GenreTag";
 import HeroCarousel from "@/components/HeroCarousel";
 import ChartEntry from "@/components/ChartEntry";
 import { useState, useEffect, useRef } from "react";
+import logoImage from "@assets/logo_1761728862677.png";
 
 export default function Home() {
   const [radioAutoplay, setRadioAutoplay] = useState(() => {
@@ -144,10 +145,8 @@ export default function Home() {
       <div className="mx-auto max-w-md">
         <header className="sticky top-0 z-10 backdrop-blur-xl bg-background/80 border-b border-white/5">
           <div className="flex items-center justify-between p-4">
-            <div>
-              <h1 className="text-2xl font-bold bg-gradient-to-r from-neon-blue via-neon-purple to-neon-pink bg-clip-text text-transparent">
-                Afromusic
-              </h1>
+            <div className="flex items-center gap-3">
+              <img src={logoImage} alt="AfroMusic" className="h-10 w-auto" data-testid="img-logo" />
               <p className="text-sm text-muted-foreground">Discover the rhythm</p>
             </div>
             <Button size="icon" variant="ghost" data-testid="button-notifications">
