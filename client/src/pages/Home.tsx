@@ -11,7 +11,7 @@ import GenreTag from "@/components/GenreTag";
 import HeroCarousel from "@/components/HeroCarousel";
 import ChartEntry from "@/components/ChartEntry";
 import { useState, useEffect, useRef } from "react";
-import logoImage from "@assets/logo_1761728862677.png";
+import logoImage from "@assets/logo-removebg-preview (1)_1761729259160.png";
 
 export default function Home() {
   const [radioAutoplay, setRadioAutoplay] = useState(() => {
