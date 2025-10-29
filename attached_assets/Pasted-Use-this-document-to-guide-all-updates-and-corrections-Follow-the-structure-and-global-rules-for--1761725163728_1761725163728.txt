@@ -1,0 +1,127 @@
+Use this document to guide all updates and corrections. Follow the structure and global 
+rules for every page of the app. 
+�
+�
+ GLOBAL RULES (Apply to All Pages) 
+● The app must be AI-powered by default for all user-facing features: 
+○ AI detects genre/mood/BPM on upload 
+○ AI generates music videos 
+○ AI offers weekly growth insights 
+○ AI helps build and retain a fanbase 
+○ AI recommends collaborators and matches producers 
+● All uploads (track or video) must allow both: 
+○ Manual upload 
+○ AI-generated creation (video, artwork, profile bio, etc.) 
+● Music monetisation options must be standard: 
+○ Tip jar 
+○ Unlock for fee 
+○ Crowdfunding for future projects 
+○ Paid fan club or exclusives 
+● All artist payouts should be processed within 24 hours. 
+● The system should allow users to Submit to Afromusic Radio, Charts, and Playlists 
+from any relevant content screen. 
+● Add a “
+ 💡
+ Learn” section to all upload/profile pages with short, AI-generated guides (e.g. 
+monetising music, growing fanbase, protecting your IP). 
+● All content should be filterable and discoverable by: 
+○ Genre, mood, location, performance, and AI suggestions. 
+● IP Compliance Tools: 
+○ Let artists check originality 
+○ Offer option to register tracks 
+○ Educate users about rights 
+�
+�
+ APP SCREEN REVIEWS (Prototype Pages) 
+�
+�
+ Screen 1: Afromusic (Homepage) 
+What’s Working 
+● Hero sections: Discover Afrobeat, Rising Stars, Collaborate & Create 
+● Genres shown with relevant cards 
+● Rising artists and producers displayed 
+What Needs to Be Added 
+● Add music video showcase (uploaded or AI-generated) 
+● Add “Top Charts” section (genre-based) 
+● Add real-time AI recommendations ("For You", "Trending Near You") 
+● Include “Tip”, “Share”, “Submit to Radio” on homepage track cards 
+● Add Afromusic Radio autoplay feature 
+�
+�
+ Screen 2: Discover 
+What’s Working 
+● Clean layout 
+● Tracks sorted by genre 
+● Plays and likes shown 
+What Needs to Be Added 
+● Add AI-generated “Recommended for You” section 
+● Add option to toggle video/music view 
+● Add filters: Newest, Trending, Top by Region, Most Tipped 
+● Add “Tip”, “Unlock”, “Submit to Radio” buttons on all track cards 
+● Add playlist features (create/save playlists) 
+● Add “Autoplay” toggle 
+�
+�
+ Screen 3: Upload Track 
+What’s Working 
+● Upload accepts MP3/WAV 
+● Theme selection (for visuals) 
+What Needs to Be Added 
+● AI auto-detect genre, BPM, and mood (show editable tags) 
+● Add “
+ 🎥
+ Generate Music Video” after theme selection 
+● Add option to upload or generate cover art 
+● Add “Tag Collaborators” field (for featured artists, producers) 
+● Add monetisation options: 
+○ Enable Tip Jar 
+○ Lock behind paywall 
+○ Submit to Crowdfund 
+○ Submit to Radio/Charts 
+● Add “Run IP Check” and “Register Track” button 
+● Show a success preview screen with AI insights (e.g. “This track fits Afro-pop, consider 
+submitting to Afro Radio”) 
+�
+�
+ Screen 4: Collaborate 
+What’s Working 
+● Producer cards show name, rating, price range, genre match % 
+● “Contact Producer” CTA 
+What Needs to Be Added 
+● Add audio preview of producer’s past work or beats 
+● Replace “Contact” with “Book Producer” (show structured steps): 
+○ Select service (Beat-making, Mixing, Mastering) 
+○ Price 
+○ Delivery time 
+○ Payment process 
+● Create full Producer Profile Page 
+○ Portfolio of samples 
+○ Testimonials 
+○ Track genre history 
+● Add advanced filters: 
+○ Budget, service type, delivery speed, location 
+● Explain “% Match” and make it AI-calculated 
+● Show 20% platform commission transparently 
+● Add secure payment notice and 24hr payout badge 
+�
+�
+ Screen 5: Artist Profile 
+What’s Working 
+● Basic artist info (bio, genre, location) 
+● Stats: Plays, Likes, Followers 
+● Tip Jar enabled 
+● Locked tracks shown 
+What Needs to Be Added 
+● Add music videos tab/gallery 
+● Add AI insights module: 
+○ Where your fans are 
+○ What genre’s trending 
+○ What to release next 
+● Add “Start Crowdfund” button 
+● Add Fan Club: Create a supporter tier with exclusive content 
+● Add “Submit to Afromusic Radio” and “Submit to Charts” 
+● Add IP & Rights section: 
+○ Check originality 
+○ Register song 
+○ View track licensing info 
+● Add “Work with Me” button – artist can also offer services (features, writing) 
