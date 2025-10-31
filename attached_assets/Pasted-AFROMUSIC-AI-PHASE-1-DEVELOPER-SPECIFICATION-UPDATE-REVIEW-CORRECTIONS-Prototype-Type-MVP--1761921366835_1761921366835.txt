@@ -1,0 +1,109 @@
+AFROMUSIC.AI – PHASE 1 DEVELOPER 
+SPECIFICATION UPDATE (REVIEW CORRECTIONS) 
+Prototype Type: MVP (Replit version) 
+Scope: Phase 1 Only 
+Structure: Global Rules + Page-by-Page Breakdown 
+Status: Updated corrections after first dev pass 
+⚙
+ GLOBAL RULES (Apply Across All Screens) 
+1. All AI references must perform or simulate core AI functions even if placeholder (e.g. 
+genre detection, fan insights). 
+2. Maintain consistent Afro-visual design language across all pages: fonts, icons, 
+dark/light color scheme inspired by Afro culture. 
+3. Monetisation options (tip jar, exclusive, fan club, etc.) must always be accessible where 
+relevant (upload, profile, explore). 
+4. All content (tracks, videos, producers) must link to a detailed view with stats, 
+engagement, and monetisation buttons. 
+5. Tooltips or onboarding microcopy must explain advanced terms (e.g. AI Match Score, IP 
+protection, crowdfunding). 
+6. AI-generated suggestions must be based on real-time inputs: genre, region, history, 
+behaviour (even if simulated now). 
+7. The IP & Rights system should reflect real-world artist ownership — make this a major 
+user trust point. 
+8. All buttons must have a hover state and loading indicator on action. 
+�
+�
+ PAGE-BY-PAGE CORRECTION + ADDITION SPEC 
+�
+�
+ Page 1: Homepage (Discover the Rhythm) 
+What’s Working: 
+● Genre categories, featured tracks, producer section 
+● Afromusic Radio + Music Videos section 
+● “Tip” button on songs 
+What to Add/Fix: 
+● Add carousel navigation to Radio & Video sections 
+● “Explore Now” buttons should lead to specific genre feeds or sub-pages 
+● Add “Fan Join” CTA under Rising Artists (follow & subscribe) 
+● Add clickable video thumbnails that open player + comment section 
+● Add location toggle under “Trending Near You” (auto-detect or select city) 
+● Include hover preview on music cards (e.g. play snippet, show play count) 
+● Add "See All" buttons for each category (Top Charts, Rising Artists, etc.) 
+�
+�
+ Page 2: Discover Page (Music & Videos) 
+What’s Working: 
+● Genre filtering and content layout 
+● Trending and Recommended sections 
+What to Add/Fix: 
+● Add toggle switch between “Music” and “Videos” 
+● Add search bar AI assist – e.g., “Try: Afrobeats from Nigeria” 
+● Highlight “Recommended For You” as AI-driven with tag 
+● Add “Play All” button or continuous play toggle 
+● Missing track-level engagement: play count, likes, comments 
+● Add track filters: Popularity, Newest, Top-Rated 
+● Add artist profile mini-card under each track 
+�
+�
+ Page 3: Upload Page (Music + Video + IP Tools) 
+What’s Working: 
+● Upload tips, manual/AI upload, monetisation, IP check 
+● AI music video generator themes available 
+What to Add/Fix: 
+● Split monetisation into checkboxes: Tip Jar, Exclusive, Crowdfunding, Fan Club 
+● “Submit for Promotion” should break down: 
+○ Submit to Radio 
+○ Submit to Charts 
+○ Submit to Playlist 
+● Show genre/mood/BPM preview after upload 
+● Add “Tag Collaborators” smart search with suggestions 
+● Add “Run IP Check” (basic originality check) 
+● Checkbox before publish: “I confirm I own rights to this content” 
+● Preview screen after AI processes the track 
+�
+�
+ Page 4: Collaborate (Producers Marketplace) 
+What’s Working: 
+● Producer cards, AI match score, contact button 
+● Fee, rating, genres, match logic well explained 
+What to Add/Fix: 
+● Add audio previews (2–3 sample beats) 
+● Add sort options: Price, Match %, Top Rated 
+● Add filter by price range (e.g. $100–$500) 
+● “Contact Producer” button should open: 
+○ Booking modal with project brief, ref track upload, price range 
+● Connect “Upload Page” to this section via “Invite to Collaborate” 
+● Add “Verified Producer” tag 
+�
+�
+ Page 5: Artist Profile Page 
+What’s Working: 
+● Artist stats, bio, growth tips, AI insights, crowdfunding, IP management 
+What to Add/Fix: 
+● “Fan Club” must open exclusive content space 
+○ Ability to post unreleased music, videos, BTS 
+○ Set pricing tiers ($1.99, $4.99/month) 
+● Add comment section to each track/video 
+● “Work With Me” should open a collab form 
+○ Similar to “Contact Producer” but artist-led 
+● Add track analytics popup: engagement by region, tipping, listens 
+● Allow track grouping into Albums / EPs 
+● Show licensing activity if any: sold/licensed tracks, fee, buyer 
+● Enable users to “Pin” a featured track to profile 
+✅
+ Final Notes for Developer 
+● These changes apply to the current prototype hosted on Replit. 
+● Ensure click-through flow works between Upload → Profile → Producer → Discover. 
+● Maintain consistency in design interactions (hover states, loading, back buttons). 
+● Prioritise AI flows even if using placeholder logic during MVP (e.g., genre guess, match 
+%, fanbase tips).

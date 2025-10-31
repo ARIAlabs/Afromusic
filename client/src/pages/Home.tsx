@@ -1,9 +1,11 @@
-import { Bell, Sparkles, Radio, TrendingUp, MapPin, DollarSign, Share2, Play, Pause, Video, ChevronRight } from "lucide-react";
+import { Bell, Sparkles, Radio, TrendingUp, MapPin, DollarSign, Share2, Play, Pause, Video, ChevronRight, UserPlus, MessageCircle, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { useToast } from "@/hooks/use-toast";
 import TrackCard from "@/components/TrackCard";
 import ArtistCard from "@/components/ArtistCard";
@@ -19,6 +21,7 @@ export default function Home() {
     return saved === 'true';
   });
   const [isRadioPlaying, setIsRadioPlaying] = useState(false);
+  const [selectedVideo, setSelectedVideo] = useState<{ id: string; title: string; artist: string } | null>(null);
   const { toast } = useToast();
   const audioRef = useRef<HTMLAudioElement>(null);
 
@@ -139,6 +142,21 @@ export default function Home() {
     }
   };
 
+  const handleVideoClick = (video: { id: string; title: string; artist: string }) => {
+    setSelectedVideo(video);
+    toast({
+      title: "Video Player",
+      description: `Now playing: ${video.title} by ${video.artist}`,
+    });
+  };
+
+  const handleFollowArtist = (artistName: string) => {
+    toast({
+      title: "Following Artist",
+      description: `You're now following ${artistName}`,
+    });
+  };
+
   return (
     <div className="min-h-screen bg-background pb-24">
       <audio ref={audioRef} src={radioStreamUrl} loop />
@@ -218,7 +236,12 @@ export default function Home() {
             </div>
             <div className="space-y-3">
               {musicVideos.map((video) => (
-                <Card key={video.id} className="border-white/5 overflow-hidden hover-elevate cursor-pointer" data-testid={`card-video-${video.id}`}>
+                <Card 
+                  key={video.id} 
+                  className="border-white/5 overflow-hidden hover-elevate cursor-pointer" 
+                  onClick={() => handleVideoClick(video)}
+                  data-testid={`card-video-${video.id}`}
+                >
                   <div className="flex gap-3">
                     <div className="relative w-32 h-24 flex-shrink-0 bg-gradient-to-br from-neon-purple/20 to-neon-blue/20">
                       <img
@@ -252,10 +275,14 @@ export default function Home() {
               <div className="flex items-center gap-2">
                 <Sparkles className="w-5 h-5 text-neon-purple" />
                 <h2 className="text-xl font-semibold">For You</h2>
+                <Badge variant="outline" className="border-neon-purple/30 text-neon-purple text-xs">
+                  AI Powered
+                </Badge>
               </div>
-              <Badge variant="outline" className="border-neon-purple/30 text-neon-purple text-xs">
-                AI Powered
-              </Badge>
+              <Button variant="ghost" size="sm" data-testid="button-see-all-for-you">
+                See All
+                <ChevronRight className="w-4 h-4 ml-1" />
+              </Button>
             </div>
             <div className="grid grid-cols-2 gap-4">
               {aiForYou.map((track) => (
@@ -302,9 +329,25 @@ export default function Home() {
                 <MapPin className="w-5 h-5 text-neon-blue" />
                 <h2 className="text-xl font-semibold">Trending Near You</h2>
               </div>
-              <Badge variant="outline" className="border-neon-blue/30 text-neon-blue text-xs">
-                Lagos, Nigeria
-              </Badge>
+              <div className="flex items-center gap-2">
+                <Select defaultValue="lagos">
+                  <SelectTrigger className="h-7 text-xs border-neon-blue/30 w-auto" data-testid="select-location">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="lagos">Lagos, Nigeria</SelectItem>
+                    <SelectItem value="accra">Accra, Ghana</SelectItem>
+                    <SelectItem value="johannesburg">Johannesburg, SA</SelectItem>
+                    <SelectItem value="nairobi">Nairobi, Kenya</SelectItem>
+                    <SelectItem value="london">London, UK</SelectItem>
+                    <SelectItem value="newyork">New York, USA</SelectItem>
+                  </SelectContent>
+                </Select>
+                <Button variant="ghost" size="sm" data-testid="button-see-all-trending">
+                  See All
+                  <ChevronRight className="w-4 h-4 ml-1" />
+                </Button>
+              </div>
             </div>
             <div className="grid grid-cols-2 gap-4">
               {trendingNearYou.map((track) => (
@@ -378,7 +421,13 @@ export default function Home() {
           </section>
 
           <section>
-            <h2 className="text-xl font-semibold mb-4">Trending Now</h2>
+            <div className="flex items-center justify-between mb-4">
+              <h2 className="text-xl font-semibold">Trending Now</h2>
+              <Button variant="ghost" size="sm" data-testid="button-see-all-trending-now">
+                See All
+                <ChevronRight className="w-4 h-4 ml-1" />
+              </Button>
+            </div>
             <div className="grid grid-cols-2 gap-4">
               {featuredTracks.map((track) => (
                 <div key={track.id} className="space-y-2">
@@ -419,22 +468,103 @@ export default function Home() {
           </section>
 
           <section>
-            <h2 className="text-xl font-semibold mb-4">Rising Artists</h2>
+            <div className="flex items-center justify-between mb-4">
+              <h2 className="text-xl font-semibold">Rising Artists</h2>
+              <Button variant="ghost" size="sm" data-testid="button-see-all-artists">
+                See All
+                <ChevronRight className="w-4 h-4 ml-1" />
+              </Button>
+            </div>
             <div className="space-y-4">
               {trendingArtists.map((artist) => (
-                <ArtistCard
-                  key={artist.id}
-                  id={artist.id}
-                  name={artist.name}
-                  bio={artist.bio}
-                  genre={artist.genre}
-                  followers={artist.followers}
-                />
+                <div key={artist.id} className="space-y-2">
+                  <ArtistCard
+                    id={artist.id}
+                    name={artist.name}
+                    bio={artist.bio}
+                    genre={artist.genre}
+                    followers={artist.followers}
+                  />
+                  <div className="flex gap-2">
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      className="flex-1 border-neon-blue/30 text-neon-blue"
+                      onClick={() => handleFollowArtist(artist.name)}
+                      data-testid={`button-follow-${artist.id}`}
+                    >
+                      <UserPlus className="w-4 h-4 mr-2" />
+                      Follow
+                    </Button>
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      className="flex-1 border-neon-purple/30 text-neon-purple"
+                      data-testid={`button-subscribe-${artist.id}`}
+                      onClick={() => toast({ title: "Fan Club", description: `Join ${artist.name}'s exclusive fan club` })}
+                    >
+                      <Sparkles className="w-4 h-4 mr-2" />
+                      Subscribe
+                    </Button>
+                  </div>
+                </div>
               ))}
             </div>
           </section>
         </main>
       </div>
+
+      <Dialog open={!!selectedVideo} onOpenChange={(open) => !open && setSelectedVideo(null)}>
+        <DialogContent className="max-w-md">
+          <DialogHeader>
+            <DialogTitle>{selectedVideo?.title}</DialogTitle>
+            <DialogDescription>{selectedVideo?.artist}</DialogDescription>
+          </DialogHeader>
+          <div className="space-y-4">
+            <div className="aspect-video bg-gradient-to-br from-neon-purple/20 to-neon-blue/20 rounded-md flex items-center justify-center">
+              <div className="w-16 h-16 rounded-full bg-neon-blue/90 flex items-center justify-center">
+                <Play className="w-8 h-8 text-black fill-black ml-1" />
+              </div>
+            </div>
+            <div className="flex gap-2">
+              <Button className="flex-1 bg-neon-green text-black" data-testid="button-video-tip">
+                <DollarSign className="w-4 h-4 mr-2" />
+                Tip Artist
+              </Button>
+              <Button variant="outline" className="flex-1" data-testid="button-video-share">
+                <Share2 className="w-4 h-4 mr-2" />
+                Share
+              </Button>
+            </div>
+            <div className="border-t border-white/5 pt-4">
+              <h4 className="text-sm font-semibold mb-3 flex items-center gap-2">
+                <MessageCircle className="w-4 h-4" />
+                Comments
+              </h4>
+              <div className="space-y-3">
+                <div className="flex gap-2">
+                  <div className="w-8 h-8 rounded-full bg-neon-purple/20 flex items-center justify-center text-xs">
+                    MF
+                  </div>
+                  <div className="flex-1">
+                    <p className="text-xs font-medium">Music Fan</p>
+                    <p className="text-xs text-muted-foreground">Amazing video! Love the energy 🔥</p>
+                  </div>
+                </div>
+                <div className="flex gap-2">
+                  <div className="w-8 h-8 rounded-full bg-neon-blue/20 flex items-center justify-center text-xs">
+                    AL
+                  </div>
+                  <div className="flex-1">
+                    <p className="text-xs font-medium">Afro Lover</p>
+                    <p className="text-xs text-muted-foreground">This is fire! 🎵</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
