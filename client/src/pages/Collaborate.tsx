@@ -1,46 +1,101 @@
-import { Search, SlidersHorizontal, Sparkles, Info, Clock, CheckCircle2 } from "lucide-react";
+import { Search, SlidersHorizontal, Sparkles, Info, Clock, CheckCircle2, Upload as UploadIcon, DollarSign } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { useToast } from "@/hooks/use-toast";
 import ProducerCard from "@/components/ProducerCard";
 import GenreTag from "@/components/GenreTag";
 import { useState } from "react";
 
 export default function Collaborate() {
   const [searchQuery, setSearchQuery] = useState("");
+  const [sortBy, setSortBy] = useState("match");
+  const [priceRange, setPriceRange] = useState("all");
+  const [selectedProducer, setSelectedProducer] = useState<{id: string; name: string} | null>(null);
+  const { toast } = useToast();
   
   const genres = ["All", "Afrobeat", "Afro-pop", "Hip-Hop", "Trap", "R&B"];
   
-  const producers = [
+  const allProducers = [
     {
       id: "1",
       name: "BeatsbyTunde",
       specialty: ["Afrobeat", "Hip-Hop", "Trap"],
       priceRange: "$100-500",
+      priceMin: 100,
+      priceMax: 500,
       rating: 4.8,
       reviewCount: 127,
       matchScore: 92,
+      verified: true,
     },
     {
       id: "2",
       name: "SoundsByAyo",
       specialty: ["Afro-pop", "R&B", "Soul"],
       priceRange: "$200-800",
+      priceMin: 200,
+      priceMax: 800,
       rating: 4.9,
       reviewCount: 203,
       matchScore: 85,
+      verified: true,
     },
     {
       id: "3",
       name: "ProducerKojo",
       specialty: ["Afro-fusion", "Jazz", "Experimental"],
       priceRange: "$150-600",
+      priceMin: 150,
+      priceMax: 600,
       rating: 4.7,
       reviewCount: 89,
       matchScore: 78,
+      verified: false,
     },
   ];
+
+  // Filter producers by price range (check for overlap)
+  const filteredProducers = allProducers.filter((producer) => {
+    if (priceRange === "all") return true;
+    
+    const [min, max] = priceRange.includes("+") 
+      ? [1000, Infinity]
+      : priceRange.split("-").map(Number);
+    
+    // Check if producer's price range overlaps with selected range
+    return producer.priceMax >= min && producer.priceMin <= (max || Infinity);
+  });
+
+  // Sort filtered producers
+  const producers = [...filteredProducers].sort((a, b) => {
+    switch (sortBy) {
+      case "match":
+        return b.matchScore - a.matchScore;
+      case "price-low":
+        return a.priceMin - b.priceMin;
+      case "price-high":
+        return b.priceMax - a.priceMax;
+      case "rating":
+        return b.rating - a.rating;
+      default:
+        return 0;
+    }
+  });
+
+  const handleBookingSubmit = () => {
+    toast({
+      title: "Booking Request Sent",
+      description: `Your project brief has been sent to ${selectedProducer?.name}. They'll respond within 24 hours.`,
+    });
+    setSelectedProducer(null);
+  };
 
   return (
     <div className="min-h-screen bg-background pb-24">
@@ -62,9 +117,50 @@ export default function Collaborate() {
                 data-testid="input-search"
               />
             </div>
-            <Button size="icon" variant="outline" className="border-white/10" data-testid="button-filter">
-              <SlidersHorizontal className="w-4 h-4" />
-            </Button>
+            <Sheet>
+              <SheetTrigger asChild>
+                <Button size="icon" variant="outline" className="border-white/10" data-testid="button-filter">
+                  <SlidersHorizontal className="w-4 h-4" />
+                </Button>
+              </SheetTrigger>
+              <SheetContent side="bottom" className="mx-auto max-w-md rounded-t-2xl">
+                <SheetHeader>
+                  <SheetTitle>Sort & Filter</SheetTitle>
+                  <SheetDescription>Refine your producer search</SheetDescription>
+                </SheetHeader>
+                <div className="space-y-6 mt-6">
+                  <div className="space-y-3">
+                    <Label>Sort By</Label>
+                    <Select value={sortBy} onValueChange={setSortBy}>
+                      <SelectTrigger className="bg-card border-white/10" data-testid="select-sort">
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="match">Match %</SelectItem>
+                        <SelectItem value="price-low">Price: Low to High</SelectItem>
+                        <SelectItem value="price-high">Price: High to Low</SelectItem>
+                        <SelectItem value="rating">Top Rated</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                  <div className="space-y-3">
+                    <Label>Price Range</Label>
+                    <Select value={priceRange} onValueChange={setPriceRange}>
+                      <SelectTrigger className="bg-card border-white/10" data-testid="select-price-range">
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="all">All Prices</SelectItem>
+                        <SelectItem value="0-300">$0 - $300</SelectItem>
+                        <SelectItem value="300-600">$300 - $600</SelectItem>
+                        <SelectItem value="600-1000">$600 - $1000</SelectItem>
+                        <SelectItem value="1000+">$1000+</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                </div>
+              </SheetContent>
+            </Sheet>
           </div>
 
           <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-hide">
@@ -125,10 +221,71 @@ export default function Collaborate() {
           </div>
 
           {producers.map((producer) => (
-            <ProducerCard key={producer.id} {...producer} />
+            <ProducerCard 
+              key={producer.id} 
+              {...producer} 
+              onContact={() => setSelectedProducer({ id: producer.id, name: producer.name })}
+            />
           ))}
         </main>
       </div>
+
+      <Dialog open={!!selectedProducer} onOpenChange={(open) => !open && setSelectedProducer(null)}>
+        <DialogContent className="max-w-md">
+          <DialogHeader>
+            <DialogTitle>Book {selectedProducer?.name}</DialogTitle>
+            <DialogDescription>Share your project details and get a custom quote</DialogDescription>
+          </DialogHeader>
+          <div className="space-y-4">
+            <div className="space-y-2">
+              <Label htmlFor="project-brief">Project Brief</Label>
+              <Textarea
+                id="project-brief"
+                placeholder="Describe your project, genre, mood, and any specific requirements..."
+                className="min-h-24"
+                data-testid="textarea-project-brief"
+              />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="budget">Your Budget Range</Label>
+              <Select defaultValue="flexible">
+                <SelectTrigger id="budget" data-testid="select-budget">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="flexible">Flexible</SelectItem>
+                  <SelectItem value="0-300">$0 - $300</SelectItem>
+                  <SelectItem value="300-600">$300 - $600</SelectItem>
+                  <SelectItem value="600-1000">$600 - $1000</SelectItem>
+                  <SelectItem value="1000+">$1000+</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+            <div className="space-y-2">
+              <Label>Reference Track (Optional)</Label>
+              <Button variant="outline" className="w-full" data-testid="button-upload-reference">
+                <UploadIcon className="w-4 h-4 mr-2" />
+                Upload Reference Track
+              </Button>
+              <p className="text-xs text-muted-foreground">Upload a track that inspires your vision</p>
+            </div>
+            <div className="flex gap-2">
+              <Button variant="outline" className="flex-1" onClick={() => setSelectedProducer(null)}>
+                Cancel
+              </Button>
+              <Button className="flex-1 bg-neon-pink text-white" onClick={handleBookingSubmit} data-testid="button-send-booking">
+                Send Booking Request
+              </Button>
+            </div>
+            <div className="flex items-center gap-2 p-3 rounded-lg bg-neon-green/10 border border-neon-green/20">
+              <CheckCircle2 className="w-4 h-4 text-neon-green flex-shrink-0" />
+              <p className="text-xs text-muted-foreground">
+                Secure payment within 24 hours • Platform fee: 20%
+              </p>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
