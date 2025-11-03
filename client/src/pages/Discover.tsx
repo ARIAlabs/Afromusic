@@ -46,14 +46,30 @@ export default function Discover() {
     { id: "ai-3", title: "City Lights", artist: "Urban Flow", genre: "Afro-fusion", plays: 42100, likes: 3400, reason: "Trending in your region" },
   ];
 
-  const tracks = [
-    { id: "1", title: "Lagos Nights", artistName: "Urban Tribe", genre: "Afrobeat", plays: 45200, likes: 3400 },
-    { id: "2", title: "Sunset Groove", artistName: "Coast Vibes", genre: "Afro-pop", plays: 32100, likes: 2100 },
-    { id: "3", title: "Ancestral Echo", artistName: "Roots Collective", genre: "Highlife", plays: 28500, likes: 1900 },
-    { id: "4", title: "Urban Jungle", artistName: "City Sounds", genre: "Afro-fusion", plays: 51200, likes: 4200 },
-    { id: "5", title: "Ocean Waves", artistName: "Coastal Rhythm", genre: "Afro-house", plays: 38700, likes: 3100 },
-    { id: "6", title: "Desert Moon", artistName: "Sahara Sounds", genre: "Afro-jazz", plays: 24800, likes: 1700 },
+  const allTracks = [
+    { id: "1", title: "Lagos Nights", artistName: "Urban Tribe", artistId: "artist-1", genre: "Afrobeat", plays: 45200, likes: 3400, comments: 127, tips: 89, timestamp: Date.now() - 86400000 * 2 },
+    { id: "2", title: "Sunset Groove", artistName: "Coast Vibes", artistId: "artist-2", genre: "Afro-pop", plays: 32100, likes: 2100, comments: 95, tips: 156, timestamp: Date.now() - 86400000 * 5 },
+    { id: "3", title: "Ancestral Echo", artistName: "Roots Collective", artistId: "artist-3", genre: "Highlife", plays: 28500, likes: 1900, comments: 78, tips: 62, timestamp: Date.now() - 86400000 * 10 },
+    { id: "4", title: "Urban Jungle", artistName: "City Sounds", artistId: "artist-4", genre: "Afro-fusion", plays: 51200, likes: 4200, comments: 203, tips: 234, timestamp: Date.now() - 86400000 * 1 },
+    { id: "5", title: "Ocean Waves", artistName: "Coastal Rhythm", artistId: "artist-5", genre: "Afro-house", plays: 38700, likes: 3100, comments: 142, tips: 178, timestamp: Date.now() - 86400000 * 3 },
+    { id: "6", title: "Desert Moon", artistName: "Sahara Sounds", artistId: "artist-6", genre: "Afro-jazz", plays: 24800, likes: 1700, comments: 56, tips: 45, timestamp: Date.now() - 86400000 * 7 },
   ];
+
+  // Sort tracks based on selected sort option
+  const tracks = [...allTracks].sort((a, b) => {
+    switch (sortBy) {
+      case "trending":
+        return b.plays - a.plays;
+      case "newest":
+        return b.timestamp - a.timestamp;
+      case "top-region":
+        return b.plays - a.plays; // Simulated
+      case "most-tipped":
+        return b.tips - a.tips;
+      default:
+        return 0;
+    }
+  });
 
   return (
     <div className="min-h-screen bg-background pb-24">
@@ -275,6 +291,49 @@ export default function Discover() {
               <Badge variant="outline" className="text-xs">
                 {tracks.length} tracks
               </Badge>
+            </div>
+
+            <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-hide">
+              <Button
+                size="sm"
+                variant={sortBy === "trending" ? "default" : "outline"}
+                onClick={() => setSortBy("trending")}
+                className="flex-shrink-0"
+                data-testid="button-filter-trending"
+              >
+                <TrendingUp className="w-3.5 h-3.5 mr-1.5" />
+                Most Played
+              </Button>
+              <Button
+                size="sm"
+                variant={sortBy === "newest" ? "default" : "outline"}
+                onClick={() => setSortBy("newest")}
+                className="flex-shrink-0"
+                data-testid="button-filter-newest"
+              >
+                <Clock className="w-3.5 h-3.5 mr-1.5" />
+                Newest
+              </Button>
+              <Button
+                size="sm"
+                variant={sortBy === "top-region" ? "default" : "outline"}
+                onClick={() => setSortBy("top-region")}
+                className="flex-shrink-0"
+                data-testid="button-filter-top-rated"
+              >
+                <MapPin className="w-3.5 h-3.5 mr-1.5" />
+                Top Rated
+              </Button>
+              <Button
+                size="sm"
+                variant={sortBy === "most-tipped" ? "default" : "outline"}
+                onClick={() => setSortBy("most-tipped")}
+                className="flex-shrink-0"
+                data-testid="button-filter-most-tipped"
+              >
+                <DollarSign className="w-3.5 h-3.5 mr-1.5" />
+                Tipped Most
+              </Button>
             </div>
 
             <div className="grid grid-cols-2 gap-4">

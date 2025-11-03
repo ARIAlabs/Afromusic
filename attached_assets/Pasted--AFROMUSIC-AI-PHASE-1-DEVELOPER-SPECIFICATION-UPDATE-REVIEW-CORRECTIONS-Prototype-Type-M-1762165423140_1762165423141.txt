@@ -1,0 +1,163 @@
+✅
+ AFROMUSIC.AI – PHASE 1 DEVELOPER SPECIFICATION UPDATE (REVIEW 
+CORRECTIONS) 
+Prototype Type: MVP (Replit version) 
+Scope: Phase 1 Only 
+Structure: Global Rules + Page-by-Page Breakdown 
+Status: Updated corrections after second dev pass 
+⚙
+ GLOBAL RULES (Apply Across All Screens) 
+● All AI references must perform or simulate core AI functions even if placeholder (e.g. 
+genre detection, fan insights). 
+● Maintain consistent Afro-visual design language across all pages: fonts, icons, dark/light 
+colour scheme inspired by Afro culture. 
+● Monetisation options (tip jar, exclusive, fan club, etc.) must always be accessible where 
+relevant (upload, profile, explore). 
+● All content (tracks, videos, producers) must link to a detailed view with stats, 
+engagement, and monetisation buttons. 
+● Tooltips or onboarding microcopy must explain advanced terms (e.g. AI Match Score, IP 
+protection, crowdfunding). 
+● AI-generated suggestions must be based on real-time inputs: genre, region, history, 
+behaviour (even if simulated now). 
+● The IP & Rights system should reflect real-world artist ownership — make this a major 
+user trust point. 
+● All buttons must have a hover state and loading indicator on action. 
+● “Follow” and “Subscribe” buttons must be clearly distinguished: follow = free, subscribe = 
+paid fan access. 
+● Fan engagement sections (tips, comments, follows) should all support real-time update 
+simulation (even in MVP). 
+�
+�
+ PAGE-BY-PAGE CORRECTION + ADDITION SPEC 
+�
+�
+ Page 1: Homepage (Discover the Rhythm) 
+✅
+ What’s Working: 
+● Hero banners (Discover Afrobeat, Rising Stars, Collaborate & Create) 
+● Afromusic Radio + Music Videos section 
+● Tip Jar integration on music cards 
+● “For You” and “Trending Near You” content logic 
+● Top Charts display 
+● Rising Artists feed 
+�
+�
+ What to Add/Fix: 
+● Add carousel/swipe navigation to Radio & Video sections 
+● “Explore Now” buttons should deep-link to filtered Discover pages 
+● Add “See All” buttons to Rising Stars, Trending Near You, Music Videos, and Top 
+Charts 
+● Add Follow and Subscribe buttons under artist cards (Rising Artists) 
+● Make all music/video cards clickable with detailed view modal (play, stats, share) 
+● Hover state on all content cards (play snippet, show stats) 
+● Add AI tag to Music Videos to indicate generation 
+● Location toggle (auto-detect or manual city select) under Trending Near You 
+�
+�
+ Page 2: Discover (Music + Videos) 
+✅
+ What’s Working: 
+● Category filters by genre 
+● Recommended and Trending feeds 
+● Location-specific curation 
+�
+�
+ What to Add/Fix: 
+● Add toggle switch between Music and Videos (currently only shows Music view) 
+● Enhance search bar with smart suggestion (e.g. “Try: Afrobeats from Nigeria”) 
+● Highlight “Recommended For You” as AI-driven (use AI-Powered tag) 
+● Add “Play All” or continuous autoplay toggle at the top 
+● Missing engagement metrics on cards (add: play count, likes, comments, tips) 
+● Add filter buttons: Most Played, Newest, Top Rated, Tipped Most 
+● Add mini artist card under each track (name, genre, tap to view profile) 
+�
+�
+ Page 3: Upload (Track + Video + IP) 
+✅
+ What’s Working: 
+● Clear AI vs Manual upload toggle 
+● Monetisation and promotion modules 
+● IP & Rights Protection section 
+● Music video generator working with visual themes 
+● Upload tips visible 
+�
+�
+ What to Add/Fix: 
+● Break monetisation into tick boxes: 
+○ Tip Jar 
+○ Crowdfunding 
+○ Exclusive Access 
+○ Fan Club 
+● “Submit for Promotion” should open modal with: 
+○ Submit to Radio 
+○ Submit to Charts 
+○ Submit to Playlist 
+● Add AI-generated preview (genre, BPM, mood) after upload 
+● Add “Tag Collaborators” field with smart suggestions/autocomplete 
+● Include “Run IP Check” button (simulate originality scan) 
+● Add checkbox: “I confirm I own the rights to this content” before final upload 
+● Show preview confirmation screen before publish (artwork, tags, genre, monetisation 
+enabled) 
+�
+�
+ Page 4: Collaborate (Producer Marketplace) 
+✅
+ What’s Working: 
+● Producer profile cards with AI Match % 
+● Pricing, genre tags, and “Contact Producer” flow 
+● 24-Hour Payouts info clearly visible 
+�
+�
+ What to Add/Fix: 
+● Add audio previews (2–3 beats) to each producer card 
+● Add filter options: 
+○ Verified Only 
+○ Budget Range 
+○ Genre 
+● Add Sort by options: Match %, Rating, Price 
+● “Contact Producer” opens: 
+○ Brief form (what type of track, timeline, references) 
+○ Budget estimate and delivery time 
+● Add “Verified Producer” badge (visible on card) 
+● Add link to producer’s full portfolio 
+● Add ability to invite producers directly from Upload page 
+�
+�
+ Page 5: Artist Profile 
+✅
+ What’s Working: 
+● Stats display (Plays, Likes, Followers) 
+● Tip Jar, Work With Me, Fan Club all visible 
+● Crowdfunding section working 
+● Weekly AI Growth Insights panel 
+● Tracks and IP & Rights tools functioning 
+�
+�
+ What to Add/Fix: 
+● Add ability to customise banner, social links, and profile bio 
+● “Fan Club” should open exclusive content tab (for subscribers only) 
+● Enable creator to upload: 
+○ BTS footage 
+○ Unreleased songs 
+○ Video diaries 
+● Add price selection for subscription tiers ($1.99, $4.99, $9.99) 
+● Add comment & engagement section on each track/video 
+● “Work With Me” should open a collab form: 
+○ Describe project 
+○ Budget range 
+○ Timeline 
+● Add detailed track stats: 
+○ Plays by region 
+○ Tips received 
+○ Fan retention 
+● Group tracks by EP/Album 
+● Show licensing activity if any (Licensed tracks, buyer name, date, fee) 
+● Allow artists to “Pin” a featured track or video to the top of their profile 
+✅
+ FINAL NOTES TO DEVELOPER 
+● These changes apply to the current Replit MVP Prototype. 
+● Ensure click-through logic flows: Upload → Profile → Collaborate → Discover. 
+● UI must feel consistent across all devices. 
+● AI features must simulate intelligence based on behaviour, genre, location — even with 
+placeholder logic. 
+● Prepare for next phase: add stubs for Ads, Licensing, Fan Club premium settings. 
