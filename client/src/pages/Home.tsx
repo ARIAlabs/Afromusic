@@ -1,4 +1,4 @@
-import { Bell, Sparkles, Radio, TrendingUp, MapPin, DollarSign, Share2, Play, Pause, Video, ChevronRight, UserPlus, MessageCircle, X } from "lucide-react";
+import { Bell, Sparkles, Radio, TrendingUp, MapPin, DollarSign, Share2, Play, Pause, Video, ChevronRight, UserPlus, MessageCircle, X, ChevronLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
@@ -24,6 +24,8 @@ export default function Home() {
   const [selectedVideo, setSelectedVideo] = useState<{ id: string; title: string; artist: string } | null>(null);
   const { toast } = useToast();
   const audioRef = useRef<HTMLAudioElement>(null);
+  const videoScrollRef = useRef<HTMLDivElement>(null);
+  const radioScrollRef = useRef<HTMLDivElement>(null);
 
   // Simulated radio stream URL (using a placeholder audio file)
   const radioStreamUrl = "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3";
@@ -80,6 +82,12 @@ export default function Home() {
     { rank: 3, previousRank: 5, title: "Golden Hour", artistName: "Sunset Collective", plays: 721000 },
     { rank: 4, previousRank: 3, title: "Ocean Deep", artistName: "Wave Theory", plays: 689000 },
     { rank: 5, previousRank: 4, title: "Midnight City", artistName: "Urban Legends", plays: 654000 },
+  ];
+
+  const radioStations = [
+    { id: "afromusic", name: "Afromusic Radio", description: "24/7 curated Afrobeat hits", genre: "Afrobeat Mix" },
+    { id: "highlife", name: "Highlife Classics", description: "Traditional and modern highlife", genre: "Highlife" },
+    { id: "afrohouse", name: "Afro House", description: "Electronic African rhythms", genre: "Afro-house" },
   ];
 
   const musicVideos = [
@@ -157,6 +165,16 @@ export default function Home() {
     });
   };
 
+  const scrollCarousel = (ref: React.RefObject<HTMLDivElement>, direction: 'left' | 'right') => {
+    if (ref.current) {
+      const scrollAmount = ref.current.clientWidth * 0.8;
+      ref.current.scrollBy({
+        left: direction === 'left' ? -scrollAmount : scrollAmount,
+        behavior: 'smooth'
+      });
+    }
+  };
+
   return (
     <div className="min-h-screen bg-background pb-24">
       <audio ref={audioRef} src={radioStreamUrl} loop />
@@ -176,52 +194,93 @@ export default function Home() {
         <main className="p-4 space-y-8">
           <HeroCarousel />
 
-          <Card className="border-neon-pink/20 bg-neon-pink/5">
-            <CardContent className="p-4">
-              <div className="flex items-center justify-between mb-3">
-                <div className="flex items-center gap-2">
-                  <Radio className="w-5 h-5 text-neon-pink" />
-                  <div>
-                    <h3 className="font-semibold">Afromusic Radio</h3>
-                    <p className="text-xs text-muted-foreground">24/7 curated Afrobeat hits</p>
-                  </div>
-                </div>
-                <Badge className="bg-neon-pink/20 border-neon-pink/40 text-neon-pink">
-                  LIVE
-                </Badge>
+          <section>
+            <div className="flex items-center justify-between mb-4">
+              <div className="flex items-center gap-2">
+                <Radio className="w-5 h-5 text-neon-pink" />
+                <h2 className="text-xl font-semibold">Radio Stations</h2>
               </div>
-              <div className="flex items-center justify-between gap-3">
-                <div className="flex items-center gap-2 flex-1">
-                  <Label htmlFor="radio-autoplay" className="text-sm cursor-pointer">
-                    Autoplay
-                  </Label>
-                  <Switch
-                    id="radio-autoplay"
-                    checked={radioAutoplay}
-                    onCheckedChange={handleAutoplayChange}
-                    data-testid="switch-radio-autoplay"
-                  />
-                </div>
-                <Button
-                  className="bg-neon-pink text-white"
-                  onClick={handlePlayRadio}
-                  data-testid="button-play-radio"
+              <div className="flex items-center gap-2">
+                <Button 
+                  variant="ghost" 
+                  size="icon" 
+                  className="h-7 w-7"
+                  onClick={() => scrollCarousel(radioScrollRef, 'left')}
+                  data-testid="button-scroll-radio-left"
                 >
-                  {isRadioPlaying ? (
-                    <>
-                      <Pause className="w-4 h-4 mr-2 fill-white" />
-                      Pause
-                    </>
-                  ) : (
-                    <>
-                      <Play className="w-4 h-4 mr-2 fill-white" />
-                      Play Radio
-                    </>
-                  )}
+                  <ChevronLeft className="w-4 h-4" />
+                </Button>
+                <Button 
+                  variant="ghost" 
+                  size="icon" 
+                  className="h-7 w-7"
+                  onClick={() => scrollCarousel(radioScrollRef, 'right')}
+                  data-testid="button-scroll-radio-right"
+                >
+                  <ChevronRight className="w-4 h-4" />
                 </Button>
               </div>
-            </CardContent>
-          </Card>
+            </div>
+            <div 
+              ref={radioScrollRef}
+              className="flex gap-3 overflow-x-auto snap-x snap-mandatory scrollbar-hide pb-2"
+            >
+              {radioStations.map((station) => (
+                <Card 
+                  key={station.id}
+                  className="border-neon-pink/20 bg-neon-pink/5 flex-shrink-0 w-72 snap-start hover-elevate active-elevate-2"
+                >
+                  <CardContent className="p-4">
+                    <div className="flex items-center justify-between mb-3">
+                      <div className="flex items-center gap-2">
+                        <Radio className="w-5 h-5 text-neon-pink" />
+                        <div>
+                          <h3 className="font-semibold">{station.name}</h3>
+                          <p className="text-xs text-muted-foreground">{station.description}</p>
+                        </div>
+                      </div>
+                      <Badge className="bg-neon-pink/20 border-neon-pink/40 text-neon-pink">
+                        LIVE
+                      </Badge>
+                    </div>
+                    <Badge variant="outline" className="border-neon-pink/30 text-neon-pink text-xs mb-3">
+                      {station.genre}
+                    </Badge>
+                    <div className="flex gap-2">
+                      <Button
+                        className="flex-1 bg-neon-pink text-white"
+                        onClick={handlePlayRadio}
+                        data-testid={`button-play-radio-${station.id}`}
+                      >
+                        {isRadioPlaying ? (
+                          <>
+                            <Pause className="w-4 h-4 mr-2 fill-white" />
+                            Pause
+                          </>
+                        ) : (
+                          <>
+                            <Play className="w-4 h-4 mr-2 fill-white" />
+                            Play
+                          </>
+                        )}
+                      </Button>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+            <div className="flex items-center gap-2 mt-3 justify-end">
+              <Label htmlFor="radio-autoplay" className="text-sm cursor-pointer text-muted-foreground">
+                Autoplay
+              </Label>
+              <Switch
+                id="radio-autoplay"
+                checked={radioAutoplay}
+                onCheckedChange={handleAutoplayChange}
+                data-testid="switch-radio-autoplay"
+              />
+            </div>
+          </section>
 
           <section>
             <div className="flex items-center justify-between mb-4">
@@ -229,41 +288,63 @@ export default function Home() {
                 <Video className="w-5 h-5 text-neon-purple" />
                 <h2 className="text-xl font-semibold">Music Videos</h2>
               </div>
-              <Button variant="ghost" size="sm" data-testid="button-view-all-videos">
-                View All
-                <ChevronRight className="w-4 h-4 ml-1" />
-              </Button>
+              <div className="flex items-center gap-2">
+                <Button 
+                  variant="ghost" 
+                  size="icon" 
+                  className="h-7 w-7"
+                  onClick={() => scrollCarousel(videoScrollRef, 'left')}
+                  data-testid="button-scroll-videos-left"
+                >
+                  <ChevronLeft className="w-4 h-4" />
+                </Button>
+                <Button 
+                  variant="ghost" 
+                  size="icon" 
+                  className="h-7 w-7"
+                  onClick={() => scrollCarousel(videoScrollRef, 'right')}
+                  data-testid="button-scroll-videos-right"
+                >
+                  <ChevronRight className="w-4 h-4" />
+                </Button>
+                <Button variant="ghost" size="sm" data-testid="button-view-all-videos">
+                  View All
+                  <ChevronRight className="w-4 h-4 ml-1" />
+                </Button>
+              </div>
             </div>
-            <div className="space-y-3">
+            <div 
+              ref={videoScrollRef}
+              className="flex gap-3 overflow-x-auto snap-x snap-mandatory scrollbar-hide pb-2"
+              style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+            >
               {musicVideos.map((video) => (
                 <Card 
                   key={video.id} 
-                  className="border-white/5 overflow-hidden hover-elevate cursor-pointer" 
+                  className="border-white/5 overflow-hidden hover-elevate active-elevate-2 cursor-pointer flex-shrink-0 w-64 snap-start transition-transform" 
                   onClick={() => handleVideoClick(video)}
                   data-testid={`card-video-${video.id}`}
                 >
-                  <div className="flex gap-3">
-                    <div className="relative w-32 h-24 flex-shrink-0 bg-gradient-to-br from-neon-purple/20 to-neon-blue/20">
-                      <img
-                        src={video.thumbnail}
-                        alt={video.title}
-                        className="w-full h-full object-cover"
-                      />
-                      <div className="absolute inset-0 flex items-center justify-center bg-black/30">
-                        <div className="w-10 h-10 rounded-full bg-neon-blue/90 flex items-center justify-center">
-                          <Play className="w-5 h-5 text-black fill-black ml-0.5" />
-                        </div>
+                  <div className="relative h-40 bg-gradient-to-br from-neon-purple/20 to-neon-blue/20">
+                    <img
+                      src={video.thumbnail}
+                      alt={video.title}
+                      className="w-full h-full object-cover"
+                    />
+                    <div className="absolute inset-0 flex items-center justify-center bg-black/40 group-hover:bg-black/50 transition-colors">
+                      <div className="w-12 h-12 rounded-full bg-neon-blue/90 flex items-center justify-center hover:scale-110 transition-transform">
+                        <Play className="w-6 h-6 text-black fill-black ml-0.5" />
                       </div>
-                      <Badge className="absolute top-1 right-1 bg-neon-purple/90 border-0 text-xs">
-                        <Sparkles className="w-2.5 h-2.5 mr-1" />
-                        AI
-                      </Badge>
                     </div>
-                    <div className="flex-1 min-w-0 py-2 pr-2">
-                      <h3 className="font-semibold text-sm truncate">{video.title}</h3>
-                      <p className="text-xs text-muted-foreground truncate">{video.artist}</p>
-                      <p className="text-xs text-muted-foreground mt-1">{video.views} views</p>
-                    </div>
+                    <Badge className="absolute top-2 right-2 bg-neon-purple/90 border-0 text-xs shadow-[0_0_10px_rgba(168,85,247,0.4)]">
+                      <Sparkles className="w-2.5 h-2.5 mr-1" />
+                      AI
+                    </Badge>
+                  </div>
+                  <div className="p-3">
+                    <h3 className="font-semibold text-sm truncate">{video.title}</h3>
+                    <p className="text-xs text-muted-foreground truncate">{video.artist}</p>
+                    <p className="text-xs text-muted-foreground mt-1">{video.views} views</p>
                   </div>
                 </Card>
               ))}
