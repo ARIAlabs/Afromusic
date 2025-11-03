@@ -17,6 +17,8 @@ export default function Collaborate() {
   const [searchQuery, setSearchQuery] = useState("");
   const [sortBy, setSortBy] = useState("match");
   const [priceRange, setPriceRange] = useState("all");
+  const [selectedGenre, setSelectedGenre] = useState("All");
+  const [verifiedOnly, setVerifiedOnly] = useState(false);
   const [selectedProducer, setSelectedProducer] = useState<{id: string; name: string} | null>(null);
   const { toast } = useToast();
   
@@ -61,16 +63,42 @@ export default function Collaborate() {
     },
   ];
 
-  // Filter producers by price range (check for overlap)
+  // Filter producers by search query, price range, genre, and verified status
   const filteredProducers = allProducers.filter((producer) => {
-    if (priceRange === "all") return true;
-    
-    const [min, max] = priceRange.includes("+") 
-      ? [1000, Infinity]
-      : priceRange.split("-").map(Number);
-    
-    // Check if producer's price range overlaps with selected range
-    return producer.priceMax >= min && producer.priceMin <= (max || Infinity);
+    // Search query filter
+    if (searchQuery) {
+      const query = searchQuery.toLowerCase();
+      const matchesName = producer.name.toLowerCase().includes(query);
+      const matchesSpecialty = producer.specialty.some(spec => spec.toLowerCase().includes(query));
+      if (!matchesName && !matchesSpecialty) {
+        return false;
+      }
+    }
+
+    // Price range filter (check for overlap)
+    if (priceRange !== "all") {
+      const [min, max] = priceRange.includes("+") 
+        ? [1000, Infinity]
+        : priceRange.split("-").map(Number);
+      
+      if (!(producer.priceMax >= min && producer.priceMin <= (max || Infinity))) {
+        return false;
+      }
+    }
+
+    // Genre filter
+    if (selectedGenre !== "All") {
+      if (!producer.specialty.includes(selectedGenre)) {
+        return false;
+      }
+    }
+
+    // Verified filter
+    if (verifiedOnly && !producer.verified) {
+      return false;
+    }
+
+    return true;
   });
 
   // Sort filtered producers
@@ -158,6 +186,20 @@ export default function Collaborate() {
                       </SelectContent>
                     </Select>
                   </div>
+                  <div className="flex items-center justify-between">
+                    <div className="space-y-0.5">
+                      <Label htmlFor="verified-only">Verified Producers Only</Label>
+                      <p className="text-xs text-muted-foreground">Show only verified producers</p>
+                    </div>
+                    <input
+                      type="checkbox"
+                      id="verified-only"
+                      checked={verifiedOnly}
+                      onChange={(e) => setVerifiedOnly(e.target.checked)}
+                      className="w-4 h-4"
+                      data-testid="checkbox-verified-only"
+                    />
+                  </div>
                 </div>
               </SheetContent>
             </Sheet>
@@ -165,7 +207,12 @@ export default function Collaborate() {
 
           <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-hide">
             {genres.map((genre) => (
-              <GenreTag key={genre} genre={genre} isSelected={genre === "All"} />
+              <GenreTag 
+                key={genre} 
+                genre={genre} 
+                isSelected={genre === selectedGenre}
+                onToggle={() => setSelectedGenre(genre)}
+              />
             ))}
           </div>
 

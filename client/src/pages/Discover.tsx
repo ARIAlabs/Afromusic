@@ -58,12 +58,12 @@ export default function Discover() {
   // Sort tracks based on selected sort option
   const tracks = [...allTracks].sort((a, b) => {
     switch (sortBy) {
-      case "trending":
+      case "trending": // Most Played
         return b.plays - a.plays;
       case "newest":
         return b.timestamp - a.timestamp;
-      case "top-region":
-        return b.plays - a.plays; // Simulated
+      case "top-region": // Top Rated (by likes)
+        return b.likes - a.likes;
       case "most-tipped":
         return b.tips - a.tips;
       default:

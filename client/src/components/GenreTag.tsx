@@ -1,5 +1,4 @@
 import { Badge } from "@/components/ui/badge";
-import { useState } from "react";
 
 interface GenreTagProps {
   genre: string;
@@ -7,13 +6,9 @@ interface GenreTagProps {
   onToggle?: (genre: string) => void;
 }
 
-export default function GenreTag({ genre, isSelected: initialSelected = false, onToggle }: GenreTagProps) {
-  const [isSelected, setIsSelected] = useState(initialSelected);
-
+export default function GenreTag({ genre, isSelected = false, onToggle }: GenreTagProps) {
   const handleClick = () => {
-    setIsSelected(!isSelected);
     onToggle?.(genre);
-    console.log('Toggle genre:', genre, !isSelected);
   };
 
   return (

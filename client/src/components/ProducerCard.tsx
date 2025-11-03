@@ -2,7 +2,8 @@ import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
-import { Star, DollarSign, MessageCircle, CheckCircle } from "lucide-react";
+import { Star, DollarSign, MessageCircle, CheckCircle, Play, Pause } from "lucide-react";
+import { useState } from "react";
 
 interface ProducerCardProps {
   id: string;
@@ -14,6 +15,7 @@ interface ProducerCardProps {
   matchScore?: number;
   profileImage?: string;
   verified?: boolean;
+  audioSamples?: {id: string; title: string}[];
   onContact?: () => void;
 }
 
@@ -27,8 +29,24 @@ export default function ProducerCard({
   matchScore,
   profileImage,
   verified = false,
+  audioSamples = [
+    {id: "1", title: "Afrobeat Banger"},
+    {id: "2", title: "Smooth Groove"},
+    {id: "3", title: "Energy Vibes"}
+  ],
   onContact,
 }: ProducerCardProps) {
+  const [playingId, setPlayingId] = useState<string | null>(null);
+
+  const togglePlay = (sampleId: string) => {
+    if (playingId === sampleId) {
+      setPlayingId(null);
+    } else {
+      setPlayingId(sampleId);
+      setTimeout(() => setPlayingId(null), 3000); // Auto-stop after 3 seconds
+    }
+  };
+
   return (
     <Card className="p-4 space-y-4 hover-elevate border-white/5" data-testid={`card-producer-${id}`}>
       <div className="flex items-start gap-3">
@@ -84,6 +102,29 @@ export default function ProducerCard({
             {spec}
           </Badge>
         ))}
+      </div>
+
+      <div className="space-y-2">
+        <p className="text-xs text-muted-foreground font-medium">Beat Previews</p>
+        <div className="grid grid-cols-3 gap-2">
+          {audioSamples.map((sample) => (
+            <Button
+              key={sample.id}
+              size="sm"
+              variant="outline"
+              onClick={() => togglePlay(sample.id)}
+              className="flex-col h-auto py-2 px-1.5 gap-1"
+              data-testid={`button-preview-${id}-${sample.id}`}
+            >
+              {playingId === sample.id ? (
+                <Pause className="w-3.5 h-3.5 text-neon-blue fill-neon-blue" />
+              ) : (
+                <Play className="w-3.5 h-3.5 text-neon-blue fill-neon-blue" />
+              )}
+              <span className="text-[10px] leading-tight text-center">{sample.title}</span>
+            </Button>
+          ))}
+        </div>
       </div>
       
       <Button
