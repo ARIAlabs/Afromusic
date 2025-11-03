@@ -62,6 +62,10 @@ export default function Upload() {
   const [unlockPrice, setUnlockPrice] = useState("2.99");
   const [enableCrowdfunding, setEnableCrowdfunding] = useState(false);
   const [crowdfundingGoal, setCrowdfundingGoal] = useState("");
+  const [enableExclusiveAccess, setEnableExclusiveAccess] = useState(false);
+  const [exclusivePrice, setExclusivePrice] = useState("4.99");
+  const [enableFanClub, setEnableFanClub] = useState(false);
+  const [fanClubTier, setFanClubTier] = useState("1.99");
   
   // Submission options
   const [submitToRadio, setSubmitToRadio] = useState(false);
@@ -71,6 +75,7 @@ export default function Upload() {
   // IP Compliance
   const [ipCheckPassed, setIpCheckPassed] = useState(false);
   const [registerTrack, setRegisterTrack] = useState(false);
+  const [rightsConfirmed, setRightsConfirmed] = useState(false);
 
   const simulateAIAnalysis = () => {
     setIsAnalyzing(true);
@@ -419,6 +424,65 @@ export default function Upload() {
                   )}
                 </div>
 
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between">
+                    <div className="space-y-0.5">
+                      <Label htmlFor="exclusive-access">Exclusive Access</Label>
+                      <p className="text-xs text-muted-foreground">One-time purchase for special content</p>
+                    </div>
+                    <Switch
+                      id="exclusive-access"
+                      checked={enableExclusiveAccess}
+                      onCheckedChange={setEnableExclusiveAccess}
+                      data-testid="switch-exclusive-access"
+                    />
+                  </div>
+                  {enableExclusiveAccess && (
+                    <div className="pl-4 space-y-2">
+                      <Label htmlFor="exclusive-price" className="text-sm">Access Price ($)</Label>
+                      <Input
+                        id="exclusive-price"
+                        type="number"
+                        step="0.01"
+                        value={exclusivePrice}
+                        onChange={(e) => setExclusivePrice(e.target.value)}
+                        className="bg-card border-white/10"
+                        data-testid="input-exclusive-price"
+                      />
+                    </div>
+                  )}
+                </div>
+
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between">
+                    <div className="space-y-0.5">
+                      <Label htmlFor="fan-club">Fan Club Access</Label>
+                      <p className="text-xs text-muted-foreground">Monthly subscription for subscribers</p>
+                    </div>
+                    <Switch
+                      id="fan-club"
+                      checked={enableFanClub}
+                      onCheckedChange={setEnableFanClub}
+                      data-testid="switch-fan-club"
+                    />
+                  </div>
+                  {enableFanClub && (
+                    <div className="pl-4 space-y-2">
+                      <Label htmlFor="fan-club-tier" className="text-sm">Monthly Price</Label>
+                      <Select value={fanClubTier} onValueChange={setFanClubTier}>
+                        <SelectTrigger id="fan-club-tier" className="bg-card border-white/10" data-testid="select-fan-club-tier">
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="1.99">$1.99/month</SelectItem>
+                          <SelectItem value="4.99">$4.99/month</SelectItem>
+                          <SelectItem value="9.99">$9.99/month</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                  )}
+                </div>
+
                 <div className="p-3 rounded-lg bg-neon-green/10 border border-neon-green/20">
                   <p className="text-xs text-neon-green flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4" />
@@ -556,9 +620,28 @@ export default function Upload() {
             </AccordionItem>
           </Accordion>
 
+          <Card className="border-white/5">
+            <CardContent className="pt-6">
+              <div className="flex items-start gap-3">
+                <input
+                  type="checkbox"
+                  id="rights-confirmation"
+                  checked={rightsConfirmed}
+                  onChange={(e) => setRightsConfirmed(e.target.checked)}
+                  className="mt-1"
+                  data-testid="checkbox-rights-confirmation"
+                />
+                <Label htmlFor="rights-confirmation" className="text-sm cursor-pointer">
+                  I confirm that I own all rights to this content and that it does not infringe on any existing works. I understand that I retain full ownership of my music when publishing on Afromusic.
+                </Label>
+              </div>
+            </CardContent>
+          </Card>
+
           <Button
             className="w-full bg-neon-blue text-black font-semibold shadow-[0_0_20px_rgba(0,200,255,0.4)]"
             size="lg"
+            disabled={!rightsConfirmed}
             data-testid="button-publish"
           >
             <Music className="w-4 h-4 mr-2" />
